@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>هدية لهنا ✨</title>
+  <title>هدية لهنا ❣️♾️</title>
   <style>
     :root {
-      --bg-dark: #120208;
-      --bg-burgundy: #2a0813;
-      --card-bg: rgba(31, 4, 13, 0.82);
+      --bg-dark: #100207;
+      --bg-burgundy: #280712;
+      --card-bg: rgba(29, 4, 12, 0.84);
       --gold: #f3d88b;
       --gold-bright: #fde68a;
-      --gold-hover: #fae5a8;
-      --gold-glow: rgba(243, 216, 139, 0.38);
+      --gold-glow: rgba(243, 216, 139, 0.42);
       --text-cream: #fff6dc;
       --error-text: #ffb4b4;
     }
@@ -27,7 +26,7 @@
       padding: 0;
       min-height: 100%;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at 50% 10%, #541026 0%, var(--bg-burgundy) 45%, var(--bg-dark) 100%);
+      background: radial-gradient(circle at 50% 8%, #5e112b 0%, var(--bg-burgundy) 45%, var(--bg-dark) 100%);
       color: var(--text-cream);
       overflow-x: hidden;
     }
@@ -41,6 +40,24 @@
       z-index: 1;
     }
 
+    .aurora-layer {
+      position: fixed;
+      inset: -20%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 55% 35% at 20% 20%, rgba(255, 110, 155, 0.14), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 30%, rgba(243, 216, 139, 0.14), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 50% 85%, rgba(168, 25, 72, 0.18), transparent 75%);
+      animation: auroraDrift 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+      50% { transform: translate3d(2%, 2%, 0) scale(1.06); }
+      100% { transform: translate3d(-1%, 3%, 0) scale(1.02); }
+    }
+
     .screen {
       position: relative;
       z-index: 2;
@@ -49,7 +66,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 22px 14px;
     }
 
     .screen.active {
@@ -58,13 +75,13 @@
 
     .glass-card {
       width: 100%;
-      max-width: 450px;
+      max-width: 470px;
       background: var(--card-bg);
-      border: 1px solid rgba(243, 216, 139, 0.35);
+      border: 1px solid rgba(243, 216, 139, 0.38);
       border-radius: 30px;
-      padding: 30px 22px 26px;
+      padding: 26px 20px 24px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 28px rgba(243, 216, 139, 0.09);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.72), inset 0 0 32px rgba(243, 216, 139, 0.1);
       backdrop-filter: blur(14px);
     }
 
@@ -73,30 +90,30 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       background: rgba(243, 216, 139, 0.14);
-      border: 1px solid rgba(243, 216, 139, 0.35);
+      border: 1px solid rgba(243, 216, 139, 0.36);
       color: var(--gold-bright);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
     }
 
     .icon-btn {
       padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(243, 216, 139, 0.4);
+      border: 1px solid rgba(243, 216, 139, 0.42);
       background: rgba(255, 246, 220, 0.06);
       color: var(--gold-bright);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -107,13 +124,13 @@
       font-weight: 800;
     }
 
-    h1 { font-size: 26px; }
-    h2 { font-size: 22px; }
+    h1 { font-size: 25px; }
+    h2 { font-size: 21px; }
 
     .subtitle {
-      margin: 0 0 20px;
+      margin: 0 0 18px;
       color: rgba(255, 246, 220, 0.88);
-      font-size: 14.5px;
+      font-size: 14px;
       line-height: 1.75;
     }
 
@@ -128,7 +145,7 @@
       padding: 14px 18px;
       font-size: 16px;
       text-align: center;
-      background: rgba(34, 5, 14, 0.85);
+      background: rgba(34, 5, 14, 0.88);
       border: 1.8px solid rgba(243, 216, 139, 0.72);
       color: var(--text-cream);
       font-family: inherit;
@@ -145,27 +162,20 @@
 
     .gold-pill-btn {
       width: 100%;
-      padding: 13px 20px;
-      font-size: 15.5px;
-      background: linear-gradient(135deg, #f8e4a6 0%, var(--gold) 55%, #dfb85c 100%);
+      padding: 12px 18px;
+      font-size: 15px;
+      background: linear-gradient(135deg, #faeaaf 0%, var(--gold) 55%, #deb456 100%);
       color: var(--bg-burgundy);
       font-weight: 800;
       font-family: inherit;
       border: none;
       border-radius: 999px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38), 0 0 22px var(--gold-glow);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 24px var(--gold-glow);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
       cursor: pointer;
     }
 
-    .gold-pill-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 30px rgba(243, 216, 139, 0.55);
-    }
-
-    .gold-pill-btn:active {
-      transform: scale(0.97);
-    }
+    .gold-pill-btn:active { transform: scale(0.97); }
 
     .error-msg {
       min-height: 22px;
@@ -180,18 +190,14 @@
       36%, 72% { transform: translateX(9px); }
     }
 
-    .shake {
-      animation: shakeX 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-    }
+    .shake { animation: shakeX 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
 
     @keyframes pulsePrompt {
       0%, 100% { opacity: 0.55; transform: translateY(0); }
       50% { opacity: 1; transform: translateY(-4px); }
     }
 
-    .pulse-prompt {
-      animation: pulsePrompt 2.2s ease-in-out infinite;
-    }
+    .pulse-prompt { animation: pulsePrompt 2.2s ease-in-out infinite; }
 
     .progress-track {
       width: 100%;
@@ -206,46 +212,69 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      background: linear-gradient(90deg, #ff9ebb, var(--gold-bright));
       transition: width 0.35s ease;
     }
 
     .stage-box {
-      min-height: 215px;
+      position: relative;
+      min-height: 250px;
+      max-height: 360px;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 20px 16px;
-      margin-bottom: 16px;
-      border-radius: 22px;
-      background: radial-gradient(circle at top, rgba(243, 216, 139, 0.13), rgba(255, 246, 220, 0.03));
-      border: 1px solid rgba(243, 216, 139, 0.25);
+      justify-content: flex-start;
+      padding: 20px 15px;
+      margin-bottom: 14px;
+      border-radius: 24px;
+      background: radial-gradient(circle at top, rgba(255, 158, 187, 0.14), rgba(243, 216, 139, 0.06) 55%, rgba(0, 0, 0, 0.2));
+      border: 1px solid rgba(243, 216, 139, 0.28);
     }
 
     .art-wrap {
-      width: 82px;
-      height: 82px;
-      margin-bottom: 12px;
+      width: 96px;
+      height: 96px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 0 14px rgba(243, 216, 139, 0.35));
+      flex-shrink: 0;
+    }
+
+    .anim-heartbeat { animation: heartbeat 1.5s ease-in-out infinite; }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.13); }
+      45% { transform: scale(0.98); }
+      65% { transform: scale(1.09); }
+    }
+
+    .anim-spin-slow { animation: spinSlow 11s linear infinite; }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .anim-float { animation: floatBob 3s ease-in-out infinite; }
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
     }
 
     .slide-title {
       font-size: 13px;
-      letter-spacing: 0.4px;
       color: var(--gold-bright);
-      margin-bottom: 6px;
-      font-weight: 700;
+      margin-bottom: 8px;
+      font-weight: 800;
     }
 
     .caption-text {
       margin: 0;
-      font-size: 16.5px;
-      line-height: 1.85;
-      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.75);
+      font-size: 15.5px;
+      line-height: 1.9;
+      white-space: pre-line;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.8);
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
@@ -258,17 +287,17 @@
       display: grid;
       grid-template-columns: 1fr 1.5fr 1fr;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .secondary-btn {
-      padding: 11px 12px;
+      padding: 11px 10px;
       border-radius: 999px;
       border: 1px solid rgba(243, 216, 139, 0.42);
-      background: rgba(255, 246, 220, 0.04);
+      background: rgba(255, 246, 220, 0.05);
       color: var(--text-cream);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -276,43 +305,41 @@
     .extra-row {
       display: flex;
       gap: 8px;
-      margin-top: 8px;
     }
 
     .secret-box {
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 14px;
       border-radius: 18px;
-      border: 1px dashed rgba(243, 216, 139, 0.55);
-      background: rgba(243, 216, 139, 0.08);
-      font-size: 14px;
-      line-height: 1.75;
+      border: 1px dashed rgba(243, 216, 139, 0.58);
+      background: rgba(243, 216, 139, 0.09);
+      font-size: 13.8px;
+      line-height: 1.8;
       display: none;
     }
 
-    .secret-box.open {
-      display: block;
-    }
+    .secret-box.open { display: block; }
 
     .counter {
-      margin-top: 12px;
+      margin-top: 10px;
       font-size: 12.5px;
-      color: rgba(255, 246, 220, 0.68);
+      color: rgba(255, 246, 220, 0.72);
     }
   </style>
 </head>
 <body>
+  <div class="aurora-layer" aria-hidden="true"></div>
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
   <!-- شاشة القفل -->
   <section id="lock-screen" class="screen active" aria-label="شاشة القفل">
     <div class="glass-card" id="lock-card">
       <div class="top-bar">
-        <span class="badge">✨ صندوق مفاجآت</span>
+        <span class="badge">✨ عالم هنا</span>
         <span class="badge">🔒 محمي</span>
       </div>
       <h1>في هدية مستنياك يا هنا</h1>
-      <p class="subtitle">اكتبي كلمة السر عشان تفتح الهدية وتشوفي الرسائل والرسومات.</p>
+      <p class="subtitle">اكتبي كلمة السر عشان تفتح الهدية وتشوفي كل الكلام اللي طالع من القلب.</p>
 
       <form id="unlock-form" class="lock-form" novalidate>
         <input
@@ -335,7 +362,7 @@
   <main id="gift-screen" class="screen" aria-label="محتوى الهدية">
     <div class="glass-card">
       <div class="top-bar">
-        <span class="badge">💛 لأجمل هنا</span>
+        <span class="badge">❣️♾️ لزوزو</span>
         <button id="audio-btn" class="icon-btn" type="button">🔊 موسيقى: تشغيل</button>
       </div>
 
@@ -362,8 +389,8 @@
       </div>
 
       <div id="secret-box" class="secret-box">
-        <strong>رسالة أخيرة ليكي:</strong><br />
-        مهما كانت الأيام سريعة، في دايمًا دعوة حلوة وذكرى طيبة بتفرح بوجودك. ربنا يسعدك دايمًا.
+        <strong>همسة أخيرة:</strong><br />
+        ربنا يخليكِ ليا ويديمك في حياتي، ويفضل ضحكتك وسعادتك أهم حاجة عندي دايمًا ❣️♾️
       </div>
 
       <div id="slide-counter" class="counter"></div>
@@ -376,22 +403,60 @@
       const CORRECT_PASSWORD = "hana";
 
       const artIcons = {
-        heart: `<svg viewBox="0 0 64 64" width="76" height="76"><path fill="#fde68a" d="M32 56s-22-13.7-22-30.5C10 17.5 16.3 12 23 12c4.4 0 7.5 2.2 9 5.2C33.5 14.2 36.6 12 41 12c6.7 0 13 5.5 13 13.5C54 42.3 32 56 32 56z"/></svg>`,
-        star: `<svg viewBox="0 0 64 64" width="76" height="76"><path fill="#f3d88b" d="M32 6l7.9 16.9L58.5 25 45 37.8 48.5 56 32 47.1 15.5 56 19 37.8 5.5 25l18.6-2.1z"/></svg>`,
-        spark: `<svg viewBox="0 0 64 64" width="76" height="76"><path fill="#fde68a" d="M32 4l5 19 19 5-19 5-5 19-5-19-19-5 19-5z"/><circle cx="52" cy="14" r="3" fill="#fff6dc"/><circle cx="13" cy="50" r="2.5" fill="#f3d88b"/></svg>`,
-        crown: `<svg viewBox="0 0 64 64" width="76" height="76"><path fill="#f3d88b" d="M8 46l5-26 13 11 6-17 6 17 13-11 5 26H8zm2 5h44v5H10v-5z"/></svg>`,
-        moon: `<svg viewBox="0 0 64 64" width="76" height="76"><path fill="#fde68a" d="M44 46c-12.7 0-23-10.3-23-23 0-5.4 1.9-10.4 5-14.3C16.2 11.4 10 19.6 10 29.3 10 42.5 20.7 53.2 33.9 53.2c9.7 0 17.9-6.2 20.6-16-3.1 5.4-6.3 8.8-10.5 8.8z"/></svg>`
+        heart: `
+          <svg class="anim-heartbeat" viewBox="0 0 96 96" width="90" height="90">
+            <defs>
+              <radialGradient id="hg" cx="50%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ffe0ec"/>
+                <stop offset="55%" stop-color="#ff5d8f"/>
+                <stop offset="100%" stop-color="#b51748"/>
+              </radialGradient>
+            </defs>
+            <path fill="url(#hg)" d="M48 83S15 62 15 37.5C15 24.5 24.5 16 35 16c6.8 0 11.4 3.4 13 7.8C49.6 19.4 54.2 16 61 16c10.5 0 20 8.5 20 21.5C81 62 48 83 48 83z"/>
+          </svg>`,
+        halo: `
+          <svg class="anim-spin-slow" viewBox="0 0 96 96" width="92" height="92">
+            <circle cx="48" cy="48" r="36" fill="none" stroke="#fde68a" stroke-width="2.5" stroke-dasharray="8 8"/>
+            <path fill="#f3d88b" d="M48 22l6.5 14 15.5 2-11.2 10.8 2.8 15.2L48 55l-13.6 7.4 2.8-15.2L26 38l15.5-2z"/>
+          </svg>`,
+        ring: `
+          <svg class="anim-float" viewBox="0 0 96 96" width="92" height="92">
+            <path fill="#fde68a" d="M48 14l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z"/>
+            <circle cx="48" cy="70" r="14" fill="none" stroke="#f3d88b" stroke-width="5"/>
+          </svg>`,
+        poem: `
+          <svg class="anim-float" viewBox="0 0 96 96" width="92" height="92">
+            <path fill="#ff6b9d" d="M48 77C27 63 18 48 18 35c0-9 7-16 16-16 6 0 11 3 14 8 3-5 8-8 14-8 9 0 16 7 16 16 0 13-9 28-30 42z"/>
+            <circle cx="48" cy="16" r="4" fill="#fde68a"/>
+          </svg>`
       };
 
       const slides = [
-        { title: "البداية", icon: "spark", text: "أول رسالة ليكي: وجودك في حياتي دايمًا بيخلّي الأيام أهدى وأجمل." },
-        { title: "تقدير", icon: "heart", text: "تاني رسالة: مهما عدّى الوقت، تقديرك ومكانتك ثابتين زي ما هم." },
-        { title: "حضور", icon: "star", text: "تالت رسالة: في ناس حضورها لوحده كفاية يغيّر مود اليوم كله." },
-        { title: "دعوة", icon: "moon", text: "رابع رسالة: ربنا يكتبلك أيام حلوة تشبه قلبك وتفرحك من غير سبب." },
-        { title: "قيمة", icon: "crown", text: "خامس رسالة: دايمًا خليكِ فاكرة إنك تستاهلي كل حاجة كويسة بتحصلك." },
-        { title: "طمأنينة", icon: "spark", text: "سادس رسالة: لو الدنيا ضغطت عليكي شوية، خدي نفس وافتكري إنك قدها." },
-        { title: "أمنية", icon: "heart", text: "سابع رسالة: كل خطوة جاية تكون أخف، وكل حلم يقرب خطوة أكتر." },
-        { title: "الختام", icon: "star", text: "وآخر كلمة: أتمنالك دايمًا راحة بال، ونجاح، وضحكة ما تفارقكيش أبدًا." }
+        {
+          title: "كل حاجة في حياتي",
+          icon: "heart",
+          text: "انتِ مش بس حبيبتي ده انتي كل حاجه ف حياتي بجد انتي هديه وعوض ربنا ليا جابلي ف وقت كنت محتاجك فيه وفعلا اختارت صح يا اعظم الاختيار انتي ويشكر ربنا انه عوضني بيكي ي مزتي وهفضل احبك ل آخر يوم في عمري وعاوز تكوني عارفه انتي اغلى حاجه ف حياتي وانتي ب النسبه لي حبيبتي وبنوتي وصاحبتي ومراتي وكل حاجه ليا وانا مليش ف الدنيا غير زوزو والله يقدرني وأقدر أساعدك واكون سند ليكي يا بنوتي❣️♾️"
+        },
+        {
+          title: "القطعة اللي كانت ناقصاني",
+          icon: "ring",
+          text: "قبل اي حاجه انتي بجد الانسانه الي كنت بدور عليها والحمدالله لقتها اه انا عرفت واحده واتنين بس لقيت نفسي معاكي انتيلقيت ان انتي تستاهلي حبي واهتمامي وكل دا عشان لقيت حد حنين عليا وبيحبني زي مابحبو انا عمري ماحسيت ان حد بيحبني غير معاكي شايف وحاسس بي حبك بجدد وبجد انتي انسانه كويسه وتستهلي كل خير وكل حاجه حلوه وكل الحب وكل الحنيه بجد مبسوط بجد اني انا بحمد ربنا انك معايا بجد انتي القطعه ال كانت ناقصاني بجد عمري مهخسرك ولا هضيعك مني بجد يروح قلي عايزك تعرفي انك بقيتي حاجه غاليه اوي اوي اوي وحاجه كبيره عندي وكل ال انتي عاوزاه وكل ال تتمنيه اطلبي ونا انفذ عيني الاتنين ليكي عمري ما حد حنين عليا وبيحبني زيك كدا بجد ينن عيني ف يرب يخليكي ليا وميحرمنيش منك ابدا ياروح قلبي يارب مشوف حاجه وحشه فيكي يروحي مش عايز اشوفك غير انك مبسوطه وانج انسانه ف الدنيا كلها بحببككككك ينور عيني 💍♥♥♥🏠"
+        },
+        {
+          title: "أفعال مش كلام",
+          icon: "halo",
+          text: "وعشان تبقي عارفه ان دا مش كلام وبس دا طالع من قلبي بجد الايام هتثبتلك دا وهتشوفي انا بحبك قد اي🫶🏻♥ بجد اول مرا الاقي حد شبهي وشبهي اوي ربنا يخليكي ليا ينور عيني 💍🏠🫶🏻♥"
+        },
+        {
+          title: "حبيبتي وملاكي",
+          icon: "poem",
+          text: "ويراكِي بَعضُالنّاس شخصاً عابراً،\nواناّارَاكِي حَبيبَتي وملاكي.!❤"
+        },
+        {
+          title: "مفيش أغلى منك",
+          icon: "heart",
+          text: "بس عاوزك تعرفي أن والله مش فارقه معايا ولا حد فارق معايا غيرك ولو تعرفي بعمل اي عشانك مكنتش كلمتيني كدا واكتر حاجه فارقه معايا والله زعلك أو انك تعيطي ربنا يعلم بحبك قد اي والله ربنا يخليكي ليا ويديمك ف حياتي ❣️"
+        }
       ];
 
       const lockScreen = document.getElementById("lock-screen");
@@ -422,7 +487,6 @@
       let audioCtx = null;
       let musicTimer = null;
 
-      // موسيقى هادية بسيطة بـ Web Audio API
       function playSoftNote(freq) {
         if (!musicEnabled) return;
         const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -436,30 +500,30 @@
         osc.frequency.value = freq;
 
         gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.12);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+        gain.gain.exponentialRampToValueAtTime(0.032, audioCtx.currentTime + 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.9);
 
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + 1.85);
+        osc.stop(audioCtx.currentTime + 1.95);
       }
 
       function startMusicLoop() {
-        const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63];
+        const notes = [261.63, 329.63, 392.0, 523.25, 440.0, 392.0];
         let idx = 0;
         clearInterval(musicTimer);
         musicTimer = setInterval(() => {
           if (!musicEnabled) return;
           playSoftNote(notes[idx % notes.length]);
           idx++;
-        }, 1250);
+        }, 1350);
       }
 
-      // رسومات الكانفاس (نجوم + كونفيتي)
       const canvas = document.getElementById("fx-canvas");
       const ctx = canvas.getContext("2d");
       let particles = [];
+      let shootingStars = [];
 
       function resizeCanvas() {
         canvas.width = window.innerWidth;
@@ -469,174 +533,73 @@
       resizeCanvas();
 
       function seedStars() {
-        particles = Array.from({ length: 42 }, () => ({
+        particles = Array.from({ length: 58 }, () => ({
+          kind: "star",
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
-          r: Math.random() * 2.2 + 0.6,
-          vx: (Math.random() - 0.5) * 0.25,
-          vy: (Math.random() - 0.5) * 0.25,
-          alpha: Math.random() * 0.7 + 0.2,
-          color: "#fde68a",
+          r: Math.random() * 2.1 + 0.6,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: (Math.random() - 0.5) * 0.22,
+          alpha: Math.random() * 0.75 + 0.2,
+          color: Math.random() > 0.4 ? "#fde68a" : "#ffc2d4",
           life: 999999
         }));
       }
       seedStars();
 
-      function spawnBurst(count = 55) {
-        const palette = ["#fde68a", "#f3d88b", "#ff9ebb", "#fff6dc", "#ffd166"];
+      function spawnHearts(count = 10) {
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            kind: "heart",
+            x: Math.random() * canvas.width,
+            y: canvas.height + 20,
+            size: Math.random() * 10 + 9,
+            vx: (Math.random() - 0.5) * 1.1,
+            vy: -(Math.random() * 1.4 + 0.9),
+            alpha: 0.9,
+            color: Math.random() > 0.5 ? "#ff6b9d" : "#fde68a",
+            life: 240
+          });
+        }
+      }
+
+      function spawnBurst(x = canvas.width / 2, y = canvas.height / 2.4, count = 65) {
+        const palette = ["#fde68a", "#f3d88b", "#ff6b9d", "#fff6dc", "#ff9ebb"];
         for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
-          const speed = Math.random() * 5 + 1.8;
+          const speed = Math.random() * 5.2 + 1.6;
           particles.push({
-            x: canvas.width / 2,
-            y: canvas.height / 2.4,
-            r: Math.random() * 4 + 2,
+            kind: "confetti",
+            x,
+            y,
+            r: Math.random() * 4.2 + 2,
             vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 2.2,
+            vy: Math.sin(angle) * speed - 2.3,
             alpha: 1,
             color: palette[i % palette.length],
-            life: 95 + Math.random() * 40,
+            life: 95 + Math.random() * 35,
             gravity: 0.11
           });
         }
       }
 
-      function drawFx() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.gravity) p.vy += p.gravity;
-          p.life -= 1;
-          if (p.life < 120) p.alpha = Math.max(0, p.life / 120);
-
-          if (p.x < 0) p.x = canvas.width;
-          if (p.x > canvas.width) p.x = 0;
-          if (p.y < 0) p.y = canvas.height;
-          if (p.y > canvas.height) p.y = 0;
-
-          ctx.globalAlpha = p.alpha;
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
-
-          if (p.life <= 0) particles.splice(i, 1);
+      setInterval(() => {
+        if (Math.random() < 0.7) {
+          shootingStars.push({
+            x: Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
+            y: Math.random() * canvas.height * 0.35,
+            vx: -7.5,
+            vy: 4.2,
+            life: 28
+          });
         }
-        ctx.globalAlpha = 1;
-        requestAnimationFrame(drawFx);
-      }
-      drawFx();
+        if (giftScreen.classList.contains("active")) spawnHearts(4);
+      }, 2200);
 
-      function normalize(v) {
-        return (v || "").trim().toLowerCase();
-      }
-
-      function shakeCard() {
-        lockCard.classList.remove("shake");
-        void lockCard.offsetWidth;
-        lockCard.classList.add("shake");
-      }
-
-      function renderSlide(index) {
-        currentSlide = (index + slides.length) % slides.length;
-        const item = slides[currentSlide];
-
-        slideText.classList.add("caption-hidden");
-        window.setTimeout(() => {
-          artWrap.innerHTML = artIcons[item.icon] || artIcons.spark;
-          slideTitle.textContent = item.title;
-          slideText.textContent = item.text;
-          slideCounter.textContent = `رسالة ${currentSlide + 1} من ${slides.length}`;
-          progressFill.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
-          slideText.classList.remove("caption-hidden");
-        }, 140);
-      }
-
-      function openGift() {
-        errorMsg.textContent = "";
-        lockScreen.classList.remove("active");
-        giftScreen.classList.add("active");
-        renderSlide(0);
-        spawnBurst(70);
-        musicEnabled = true;
-        audioBtn.textContent = "🔊 موسيقى: شغالة";
-        startMusicLoop();
-        playSoftNote(523.25);
-      }
-
-      function handleSubmit(event) {
-        if (event) {
-          event.preventDefault();
-          event.stopPropagation();
-        }
-
-        const entered = normalize(input ? input.value : "");
-        const expected = normalize(CORRECT_PASSWORD);
-
-        if (!entered) {
-          errorMsg.textContent = "اكتبي كلمة السر الأول.";
-          shakeCard();
-          input?.focus();
-          return false;
-        }
-
-        if (entered === expected) {
-          openGift();
-          return false;
-        }
-
-        errorMsg.textContent = "كلمة السر غلط، جرّبي تاني.";
-        shakeCard();
-        if (input) {
-          input.value = "";
-          input.focus();
-        }
-        return false;
-      }
-
-      form.addEventListener("submit", handleSubmit, true);
-      form.onsubmit = handleSubmit;
-
-      prevBtn.addEventListener("click", () => renderSlide(currentSlide - 1));
-      nextBtn.addEventListener("click", () => renderSlide(currentSlide + 1));
-
-      autoBtn.addEventListener("click", () => {
-        if (autoTimer) {
-          clearInterval(autoTimer);
-          autoTimer = null;
-          autoBtn.textContent = "تلقائي";
-        } else {
-          autoBtn.textContent = "إيقاف";
-          autoTimer = setInterval(() => renderSlide(currentSlide + 1), 3400);
+      window.addEventListener("pointerdown", (e) => {
+        if (giftScreen.classList.contains("active")) {
+          spawnBurst(e.clientX, e.clientY, 18);
         }
       });
 
-      burstBtn.addEventListener("click", () => spawnBurst(55));
-      secretBtn.addEventListener("click", () => secretBox.classList.toggle("open"));
-
-      copyBtn.addEventListener("click", async () => {
-        const currentText = slides[currentSlide]?.text || "";
-        try {
-          await navigator.clipboard.writeText(currentText);
-          copyBtn.textContent = "✅ اتنسخ";
-          setTimeout(() => (copyBtn.textContent = "📋 نسخ"), 1400);
-        } catch {
-          copyBtn.textContent = "تعذر";
-          setTimeout(() => (copyBtn.textContent = "📋 نسخ"), 1400);
-        }
-      });
-
-      audioBtn.addEventListener("click", () => {
-        musicEnabled = !musicEnabled;
-        audioBtn.textContent = musicEnabled ? "🔊 موسيقى: شغالة" : "🔇 موسيقى: صامت";
-        if (musicEnabled) {
-          startMusicLoop();
-          playSoftNote(392.0);
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+      function 
