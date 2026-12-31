@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>في هدية مستنياك يا هنا 🎁</title>
+
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-center: #581229;
+      --bg-mid: #3a0919;
+      --bg-edge: #21040e;
+      --gold-pill: #f3d88b;
+      --gold-pill-hover: #fae6aa;
+      --gold-glow: rgba(243, 216, 139, 0.38);
+      --cream-text: #fdf4dc;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 42%, var(--bg-center) 0%, var(--bg-mid) 52%, var(--bg-edge) 100%);
+      color: var(--cream-text);
+      user-select: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* خلفية حالمة للمشهد الأخير */
+    body.final-scene {
+      background: radial-gradient(circle at 50% 35%, #2b1a3d 0%, #160c26 52%, #0a0514 100%);
+      transition: background 1.4s ease;
+    }
+
+    /* كانفاس القلوب والبتلات */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* كانفاس الأشكال التفاعلية */
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      touch-action: manipulation;
+    }
+
+    /* طبقة البوكيه في المشهد الأخير */
+    #bokeh-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      overflow: hidden;
+    }
+
+    body.final-scene #bokeh-layer {
+      opacity: 1;
+    }
+
+    .bokeh-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(28px);
+      animation: driftOrb 12s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes driftOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(24px, -28px) scale(1.12); }
+    }
+
+    /* الزر الذهبي */
+    .gold-pill-btn {
+      background: var(--gold-pill);
+      color: #2b0913;
+      font-weight: 800;
+      font-family: inherit;
+      border: none;
+      border-radius: 9999px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 22px var(--gold-glow);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .gold-pill-btn:hover {
+      background: var(--gold-pill-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), 0 0 28px rgba(243, 216, 139, 0.52);
+    }
+
+    .gold-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* خانة كلمة السر */
+    .burgundy-input {
+      background: rgba(34, 5, 14, 0.72);
+      border: 1.8px solid rgba(243, 216, 139, 0.72);
+      color: #fff6dc;
+      font-family: inherit;
+      border-radius: 9999px;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.4), 0 0 16px rgba(243, 216, 139, 0.14);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .burgundy-input:focus {
+      outline: none;
+      border-color: #fde68a;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.4), 0 0 24px rgba(243, 216, 139, 0.32);
+    }
+
+    /* اهتزاز عند كلمة سر خاطئة */
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      18%, 54% { transform: translateX(-9px); }
+      36%, 72% { transform: translateX(9px); }
+    }
+
+    .shake {
+      animation: shakeX 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* نبض جملة المس الشاشة */
+    @keyframes pulsePrompt {
+      0%, 100% { opacity: 0.55; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-4px); }
+    }
+
+    .pulse-prompt {
+      animation: pulsePrompt 2.1s ease-in-out infinite;
+    }
+
+    .caption-text {
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.72), 0 1px 4px rgba(0, 0, 0, 0.85);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .caption-hidden {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    /* كارت الرسالة الزجاجي */
+    .letter-glass {
+      background: linear-gradient(155deg, rgba(64, 15, 34, 0.88), rgba(22, 6, 16, 0.94));
+      border: 1px solid rgba(243, 216, 139, 0.32);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(243, 216, 139, 0.42);
+      border-radius: 9999px;
+    }
+
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.65s ease;
+    }
+
+    #story-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 24px 48px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    #final-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 28px;
+      transition: opacity 0.9s ease;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end; /* زر الموسيقى فقط على اليسار في RTL */
+      padding: 16px 20px 0;
+      pointer-events: none;
+    }
+
+    .site-header button {
+      pointer-events: auto;
+    }
+
+    .input-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .eye-btn {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: 0;
+      color: #fde68a;
+      cursor: pointer;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .secondary-btn {
+      padding: 10px 18px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fef3c7;
+      border: 1px solid rgba(253, 230, 138, 0.25);
+      cursor: pointer;
+    }
+
+    /* نقاط التقدم بين الشرائح */
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: rgba(243, 216, 139, 0.28);
+      transition: all 0.35s ease;
+    }
+    .step-dot.active {
+      width: 22px;
+      background: var(--gold-pill);
+      box-shadow: 0 0 10px rgba(243, 216, 139, 0.65);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- طبقة البوكيه للمشهد الأخير -->
+  <div id="bokeh-layer" aria-hidden="true">
+    <div class="bokeh-orb" style="width: 256px; height: 256px; background: rgba(244,63,94,0.28); top: -40px; right: -40px;"></div>
+    <div class="bokeh-orb" style="width: 288px; height: 288px; background: rgba(251,191,36,0.22); top: 25%; left: -64px; animation-delay: -3s;"></div>
+    <div class="bokeh-orb" style="width: 320px; height: 320px; background: rgba(217,70,239,0.22); bottom: 40px; right: 25%; animation-delay: -6s;"></div>
+    <div class="bokeh-orb" style="width: 224px; height: 224px; background: rgba(244,114,182,0.22); bottom: 33%; left: 33%; animation-delay: -2s;"></div>
+  </div>
+
+  <!-- كانفاس الجزيئات -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- كانفاس القلوب والبتلات الطايرة -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- الشريط العلوي (زر الموسيقى فقط — تم إزالة زر التعديل) -->
+  <header class="site-header">
+    <button
+      id="music-toggle-btn"
+      type="button"
+      class="gold-pill-btn"
+      style="padding: 8px 16px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;"
+    >
+      <span id="music-icon">🎵</span>
+      <span id="music-label">شغّل المزيكا</span>
+    </button>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- المرحلة 1: شاشة القفل                                     -->
+  <!-- ========================================================= -->
+  <main id="lock-screen">
+    <div style="width: 100%; max-width: 380px; display: flex; flex-direction: column; align-items: center;">
+      <h1 style="font-size: 32px; font-weight: 900; line-height: 1.35; margin: 0 0 12px; color: #f3d88b; text-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+        في هدية<br />
+        مستنياك يا <span id="lock-name">هنا</span> 🎁
+      </h1>
+
+      <p style="font-size: 15px; color: rgba(254, 243, 199, 0.92); font-weight: 500; margin: 0 0 22px; line-height: 1.7;">
+        اكتب كلمة السر (تلميح: <span id="lock-hint" style="color: #fde68a; font-weight: 700;">اسم أحلى بنت في الدنيا</span>)
+      </p>
+
+      <form id="unlock-form" style="width: 100%; display: flex; flex-direction: column; gap: 14px;" novalidate>
+        <div class="input-wrap">
+          <input
+            id="password-input"
+            type="password"
+            autocomplete="off"
+            placeholder="••••"
+            class="burgundy-input"
+            style="width: 100%; padding: 14px 48px; text-align: center; font-size: 18px; font-weight: 700;"
+          />
+          <button
+            id="toggle-eye-btn"
+            type="button"
+            aria-label="إظهار أو إخفاء كلمة السر"
+            class="eye-btn"
+          >
+            <svg id="eye-open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <svg id="eye-closed" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="hidden">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+            </svg>
+          </button>
+        </div>
+
+        <button
+          type="submit"
+          class="gold-pill-btn"
+          style="width: 100%; padding: 14px; font-size: 17px;"
+        >
+          افتح قلبي
+        </button>
+
+        <p id="lock-error" style="color: #fecdd3; font-size: 14px; font-weight: 700; min-height: 24px; margin: 0; opacity: 0; transition: opacity 0.25s ease;"></p>
+      </form>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- المرحلة 2: الشرائح التفاعلية                              -->
+  <!-- ========================================================= -->
+  <section id="story-overlay" class="hidden">
+    <p
+      id="slide-caption"
+      class="caption-text"
+      style="max-width: 440px; font-size: 21px; font-weight: 700; line-height: 1.7; color: #fff; margin: 0 0 18px;"
+    ></p>
+
+    <div id="tap-prompt" class="pulse-prompt" style="color: #fde68a; font-size: 15px; font-weight: 600; margin-bottom: 14px;">
+      المس الشاشة ✨
+    </div>
+
+    <div id="step-dots" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+      <span class="step-dot active"></span>
+      <span class="step-dot"></span>
+      <span class="step-dot"></span>
+      <span class="step-dot"></span>
+      <span class="step-dot"></span>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- المرحلة 3: كارت الرسالة الأخيرة                           -->
+  <!-- ========================================================= -->
+  <section id="final-screen" class="hidden" style="opacity: 0;">
+    <div style="width: 100%; max-width: 520px; display: flex; flex-direction: column; align-items: center; text-align: center; max-height: 100%;">
+      <h2 class="caption-text" style="font-size: 21px; font-weight: 800; color: #fef3c7; margin: 0 0 14px; line-height: 1.6;">
+        وفي آخر الحكاية... أحلى مكان في الدنيا هو جنبك يا <span id="final-name" style="color: #fcd34d;">هنا</span> ❤️
+      </h2>
+
+      <div class="letter-glass custom-scroll" style="width: 100%; border-radius: 24px; padding: 20px; text-align: right; max-height: 55vh; overflow-y: auto;">
+        <p
+          id="final-letter-text"
+          style="color: rgba(254, 243, 199, 0.96); font-size: 15px; line-height: 2.05; font-weight: 500; white-space: pre-line; margin: 0;"
+        ></p>
+
+        <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(253, 230, 138, 0.2); text-align: center;">
+          <span style="font-size: 12px; color: rgba(253, 230, 138, 0.78); display: block; margin-bottom: 4px;">كل عام وأنتِ حبيبتي</span>
+          <span id="final-sender" style="color: #fcd34d; font-weight: 800; font-size: 16px;">— حبيبك</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;">
+        <button
+          id="replay-story-btn"
+          type="button"
+          class="gold-pill-btn"
+          style="padding: 10px 24px; font-size: 14px;"
+        >
+          عيد الرحلة ✨
+        </button>
+
+        <button
+          id="lock-again-btn"
+          type="button"
+          class="secondary-btn"
+        >
+          قفل الهدية 🔒
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // =========================================================
+    // 1. الإعدادات الثابتة (عدّل هنا فقط لو حبيت تغيّر الكلام)
+    // =========================================================
+    const GIFT_CONFIG = {
+      recipientName: 'هنا',
+      senderName: 'حبيبك',
+      password: 'هنا',
+      hint: 'اسم أحلى بنت في الدنيا',
+      letter:
+        'يا هنا،\n\nكل سنة وأنتِ أجمل حاجة حصلت لي في الدنيا.\nوجودك في حياتي بيخلي كل يوم أهدى وأحلى، وضحكتك بتنسيني أي تعب.\n\nبتمنى دايمًا نفضل مع بعض، وتحققي كل اللي بتحلمي بيه، وأفضل أنا دايمًا جنبك.\n\nبحبك أوي ❤️',
+      slides: [
+        'من أول يوم شفتك فيه… وحياتي بقى ليها طعم تاني ✨',
+        'ضحكتك هي أحلى حاجة ممكن أبدأ بيها يومي 💕',
+        'معاكِ كل لحظة بسيطة بتتحول لذكرى ما تتنسيش 🌹',
+        'مهما كبرنا… هتفضلي دايمًا أغلى إنسانة عندي ❤️'
+      ]
+    };
+
+    // تطبيق البيانات على الصفحة
+    function applyConfig() {
+      document.getElementById('lock-name').textContent = GIFT_CONFIG.recipientName;
+      document.getElementById('lock-hint').textContent = GIFT_CONFIG.hint;
+      document.getElementById('final-name').textContent = GIFT_CONFIG.recipientName;
+      document.getElementById('final-letter-text').textContent = GIFT_CONFIG.letter;
+      document.getElementById('final-sender').textContent = `— ${GIFT_CONFIG.senderName}`;
+      document.title = `في هدية مستنياك يا ${GIFT_CONFIG.recipientName} 🎁`;
+    }
+    applyConfig();
+
+    // =========================================================
+    // 2. شاشة القفل
+    // =========================================================
+    const lockScreen = document.getElementById('lock-screen');
+    const unlockForm = document.getElementById('unlock-form');
+    const passwordInput = document.getElementById('password-input');
+    const lockError = document.getElementById('lock-error');
+    const toggleEyeBtn = document.getElementById('toggle-eye-btn');
+    const eyeOpen = document.getElementById('eye-open');
+    const eyeClosed = document.getElementById('eye-closed');
+
+    const storyOverlay = document.getElementById('story-overlay');
+    const slideCaption = document.getElementById('slide-caption');
+    const stepDots = Array.from(document.querySelectorAll('#step-dots .step-dot'));
+    const finalScreen = document.getElementById('final-screen');
+    const replayBtn = document.getElementById('replay-story-btn');
+    const lockAgainBtn = document.getElementById('lock-again-btn');
+
+    let currentSlide = 0;
+
+    toggleEyeBtn.addEventListener('click', () => {
+      const isPass = passwordInput.type === 'password';
+      passwordInput.type = isPass ? 'text' : 'password';
+      eyeOpen.classList.toggle('hidden', isPass);
+      eyeClosed.classList.toggle('hidden', !isPass);
+    });
+
+    function normalizeText(str) {
+      return (str || '').trim().toLowerCase().replace(/\s+/g, '');
+    }
+
+    unlockForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = normalizeText(passwordInput.value);
+      const expected = normalizeText(GIFT_CONFIG.password);
+
+      if (entered && entered === expected) {
+        lockError.style.opacity = '0';
+        lockScreen.style.opacity = '0';
+        setTimeout(() => {
+          lockScreen.classList.add('hidden');
+          startStory();
+        }, 650);
+      } else {
+        lockError.textContent = 'ممم… مش دي الكلمة! ركّزي في التلميح 😉';
+        lockError.style.opacity = '1';
+        passwordInput.classList.remove('shake');
+        void passwordInput.offsetWidth;
+        passwordInput.classList.add('shake');
+      }
+    });
+
+    // =========================================================
+    // 3. إدارة الشرائح والانتقال للمشهد الأخير
+    // =========================================================
+    function updateDots(index) {
+      stepDots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+    }
+
+    function showSlide(index) {
+      currentSlide = index;
+      updateDots(index);
+
+      if (index < GIFT_CONFIG.slides.length) {
+        document.body.classList.remove('final-scene');
+        finalScreen.classList.add('hidden');
+        finalScreen.style.opacity = '0';
+        storyOverlay.classList.remove('hidden');
+
+        slideCaption.classList.add('caption-hidden');
+        setTimeout(() => {
+          slideCaption.textContent = GIFT_CONFIG.slides[index];
+          slideCaption.classList.remove('caption-hidden');
+        }, 250);
+
+        morphToShape(index);
+      } else {
+        storyOverlay.classList.add('hidden');
+        document.body.classList.add('final-scene');
+        morphToShape(4);
+        finalScreen.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          finalScreen.style.opacity = '1';
+        });
+      }
+    }
+
+    function startStory() {
+      showSlide(0);
+    }
+
+    storyOverlay.addEventListener('click', () => {
+      if (currentSlide < GIFT_CONFIG.slides.length) {
+        showSlide(currentSlide + 1);
+      }
+    });
+
+    replayBtn.addEventListener('click', () => {
+      showSlide(0);
+    });
+
+    lockAgainBtn.addEventListener('click', () => {
+      document.body.classList.remove('final-scene');
+      finalScreen.classList.add('hidden');
+      finalScreen.style.opacity = '0';
+      storyOverlay.classList.add('hidden');
+      passwordInput.value = '';
+      lockError.style.opacity = '0';
+      lockScreen.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        lockScreen.style.opacity = '1';
+      });
+      morphToShape(-1);
+    });
+
+    // ===================================================
