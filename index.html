@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>هدية لهنا</title>
+  <title>هدية لهنا ✨</title>
   <style>
     :root {
-      --bg-dark: #16040a;
-      --bg-burgundy: #2b0913;
-      --card-bg: rgba(34, 5, 14, 0.78);
+      --bg-dark: #120208;
+      --bg-burgundy: #2a0813;
+      --card-bg: rgba(31, 4, 13, 0.82);
       --gold: #f3d88b;
       --gold-bright: #fde68a;
       --gold-hover: #fae5a8;
-      --gold-glow: rgba(243, 216, 139, 0.35);
+      --gold-glow: rgba(243, 216, 139, 0.38);
       --text-cream: #fff6dc;
       --error-text: #ffb4b4;
     }
@@ -27,18 +27,29 @@
       padding: 0;
       min-height: 100%;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at top, #4a0e22 0%, var(--bg-burgundy) 45%, var(--bg-dark) 100%);
+      background: radial-gradient(circle at 50% 10%, #541026 0%, var(--bg-burgundy) 45%, var(--bg-dark) 100%);
       color: var(--text-cream);
       overflow-x: hidden;
     }
 
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
     .screen {
+      position: relative;
+      z-index: 2;
       min-height: 100dvh;
       width: 100%;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 24px 18px;
+      padding: 24px 16px;
     }
 
     .screen.active {
@@ -47,42 +58,63 @@
 
     .glass-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 450px;
       background: var(--card-bg);
-      border: 1px solid rgba(243, 216, 139, 0.32);
-      border-radius: 28px;
-      padding: 32px 24px;
+      border: 1px solid rgba(243, 216, 139, 0.35);
+      border-radius: 30px;
+      padding: 30px 22px 26px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(243, 216, 139, 0.08);
-      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 28px rgba(243, 216, 139, 0.09);
+      backdrop-filter: blur(14px);
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 6px 14px;
       border-radius: 999px;
       background: rgba(243, 216, 139, 0.14);
       border: 1px solid rgba(243, 216, 139, 0.35);
       color: var(--gold-bright);
-      font-size: 13px;
-      margin-bottom: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .icon-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 216, 139, 0.4);
+      background: rgba(255, 246, 220, 0.06);
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     h1, h2 {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       color: var(--gold-bright);
       font-weight: 800;
     }
 
-    h1 {
-      font-size: 26px;
-    }
+    h1 { font-size: 26px; }
+    h2 { font-size: 22px; }
 
     .subtitle {
-      margin: 0 0 22px;
-      color: rgba(255, 246, 220, 0.86);
-      font-size: 15px;
-      line-height: 1.7;
+      margin: 0 0 20px;
+      color: rgba(255, 246, 220, 0.88);
+      font-size: 14.5px;
+      line-height: 1.75;
     }
 
     .lock-form {
@@ -96,40 +128,39 @@
       padding: 14px 18px;
       font-size: 16px;
       text-align: center;
-      background: rgba(34, 5, 14, 0.82);
+      background: rgba(34, 5, 14, 0.85);
       border: 1.8px solid rgba(243, 216, 139, 0.72);
       color: var(--text-cream);
       font-family: inherit;
       border-radius: 999px;
-      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45), 0 0 16px rgba(243, 216, 139, 0.15);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45), 0 0 16px rgba(243, 216, 139, 0.16);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .burgundy-input:focus {
       outline: none;
       border-color: var(--gold-bright);
-      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45), 0 0 24px rgba(243, 216, 139, 0.35);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45), 0 0 24px rgba(243, 216, 139, 0.36);
     }
 
     .gold-pill-btn {
       width: 100%;
-      padding: 14px 22px;
-      font-size: 16px;
-      background: var(--gold);
+      padding: 13px 20px;
+      font-size: 15.5px;
+      background: linear-gradient(135deg, #f8e4a6 0%, var(--gold) 55%, #dfb85c 100%);
       color: var(--bg-burgundy);
       font-weight: 800;
       font-family: inherit;
       border: none;
       border-radius: 999px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 22px var(--gold-glow);
-      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38), 0 0 22px var(--gold-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
       cursor: pointer;
     }
 
     .gold-pill-btn:hover {
-      background: var(--gold-hover);
       transform: translateY(-1px);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), 0 0 28px rgba(243, 216, 139, 0.52);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 30px rgba(243, 216, 139, 0.55);
     }
 
     .gold-pill-btn:active {
@@ -159,70 +190,129 @@
     }
 
     .pulse-prompt {
-      animation: pulsePrompt 2.1s ease-in-out infinite;
+      animation: pulsePrompt 2.2s ease-in-out infinite;
     }
 
-    .slide-box {
-      min-height: 150px;
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 246, 220, 0.12);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      transition: width 0.35s ease;
+    }
+
+    .stage-box {
+      min-height: 215px;
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: center;
-      padding: 18px 14px;
-      margin: 16px 0 20px;
-      border-radius: 20px;
-      background: rgba(255, 246, 220, 0.05);
-      border: 1px solid rgba(243, 216, 139, 0.22);
+      padding: 20px 16px;
+      margin-bottom: 16px;
+      border-radius: 22px;
+      background: radial-gradient(circle at top, rgba(243, 216, 139, 0.13), rgba(255, 246, 220, 0.03));
+      border: 1px solid rgba(243, 216, 139, 0.25);
+    }
+
+    .art-wrap {
+      width: 82px;
+      height: 82px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 14px rgba(243, 216, 139, 0.35));
+    }
+
+    .slide-title {
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+      font-weight: 700;
     }
 
     .caption-text {
       margin: 0;
-      font-size: 17px;
+      font-size: 16.5px;
       line-height: 1.85;
-      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.72), 0 1px 4px rgba(0, 0, 0, 0.85);
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.75);
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
     .caption-hidden {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(8px);
     }
 
     .controls {
-      display: flex;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .secondary-btn {
-      flex: 1;
-      padding: 12px 16px;
+      padding: 11px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(243, 216, 139, 0.45);
-      background: transparent;
+      border: 1px solid rgba(243, 216, 139, 0.42);
+      background: rgba(255, 246, 220, 0.04);
       color: var(--text-cream);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .controls .gold-pill-btn {
-      flex: 2;
+    .extra-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .secret-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px dashed rgba(243, 216, 139, 0.55);
+      background: rgba(243, 216, 139, 0.08);
+      font-size: 14px;
+      line-height: 1.75;
+      display: none;
+    }
+
+    .secret-box.open {
+      display: block;
     }
 
     .counter {
-      margin-top: 14px;
-      font-size: 13px;
-      color: rgba(255, 246, 220, 0.65);
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: rgba(255, 246, 220, 0.68);
     }
   </style>
 </head>
 <body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
   <!-- شاشة القفل -->
   <section id="lock-screen" class="screen active" aria-label="شاشة القفل">
     <div class="glass-card" id="lock-card">
-      <div class="badge">✨ رسالة خاصة</div>
+      <div class="top-bar">
+        <span class="badge">✨ صندوق مفاجآت</span>
+        <span class="badge">🔒 محمي</span>
+      </div>
       <h1>في هدية مستنياك يا هنا</h1>
-      <p class="subtitle">اكتبي كلمة السر عشان تفتح الهدية.</p>
+      <p class="subtitle">اكتبي كلمة السر عشان تفتح الهدية وتشوفي الرسائل والرسومات.</p>
 
       <form id="unlock-form" class="lock-form" novalidate>
         <input
@@ -244,16 +334,36 @@
   <!-- شاشة الهدية -->
   <main id="gift-screen" class="screen" aria-label="محتوى الهدية">
     <div class="glass-card">
-      <div class="badge">💛 فتحت الهدية</div>
-      <h2>لأجمل هنا</h2>
+      <div class="top-bar">
+        <span class="badge">💛 لأجمل هنا</span>
+        <button id="audio-btn" class="icon-btn" type="button">🔊 موسيقى: تشغيل</button>
+      </div>
 
-      <div class="slide-box">
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div class="stage-box">
+        <div id="art-wrap" class="art-wrap"></div>
+        <div id="slide-title" class="slide-title"></div>
         <p id="slide-text" class="caption-text"></p>
       </div>
 
       <div class="controls">
         <button id="prev-btn" class="secondary-btn" type="button">السابق</button>
         <button id="next-btn" class="gold-pill-btn" type="button">التالي</button>
+        <button id="auto-btn" class="secondary-btn" type="button">تلقائي</button>
+      </div>
+
+      <div class="extra-row">
+        <button id="burst-btn" class="secondary-btn" type="button" style="flex:1;">🎉 احتفال</button>
+        <button id="secret-btn" class="secondary-btn" type="button" style="flex:1;">💌 ظرف سري</button>
+        <button id="copy-btn" class="secondary-btn" type="button" style="flex:1;">📋 نسخ</button>
+      </div>
+
+      <div id="secret-box" class="secret-box">
+        <strong>رسالة أخيرة ليكي:</strong><br />
+        مهما كانت الأيام سريعة، في دايمًا دعوة حلوة وذكرى طيبة بتفرح بوجودك. ربنا يسعدك دايمًا.
       </div>
 
       <div id="slide-counter" class="counter"></div>
@@ -262,13 +372,26 @@
 
   <script>
     (() => {
-      // غيّر كلمة السر هنا فقط (مع الحفاظ على علامات التنصيص)
+      // غيّر كلمة السر هنا فقط
       const CORRECT_PASSWORD = "hana";
 
+      const artIcons = {
+        heart: `<svg viewBox="0 0 64 64" width="76" height="76"><path fill="#fde68a" d="M32 56s-22-13.7-22-30.5C10 17.5 16.3 12 23 12c4.4 0 7.5 2.2 9 5.2C33.5 14.2 36.6 12 41 12c6.7 0 13 5.5 13 13.5C54 42.3 32 56 32 56z"/></svg>`,
+        star: `<svg viewBox="0 0 64 64" width="76" height="76"><path fill="#f3d88b" d="M32 6l7.9 16.9L58.5 25 45 37.8 48.5 56 32 47.1 15.5 56 19 37.8 5.5 25l18.6-2.1z"/></svg>`,
+        spark: `<svg viewBox="0 0 64 64" width="76" height="76"><path fill="#fde68a" d="M32 4l5 19 19 5-19 5-5 19-5-19-19-5 19-5z"/><circle cx="52" cy="14" r="3" fill="#fff6dc"/><circle cx="13" cy="50" r="2.5" fill="#f3d88b"/></svg>`,
+        crown: `<svg viewBox="0 0 64 64" width="76" height="76"><path fill="#f3d88b" d="M8 46l5-26 13 11 6-17 6 17 13-11 5 26H8zm2 5h44v5H10v-5z"/></svg>`,
+        moon: `<svg viewBox="0 0 64 64" width="76" height="76"><path fill="#fde68a" d="M44 46c-12.7 0-23-10.3-23-23 0-5.4 1.9-10.4 5-14.3C16.2 11.4 10 19.6 10 29.3 10 42.5 20.7 53.2 33.9 53.2c9.7 0 17.9-6.2 20.6-16-3.1 5.4-6.3 8.8-10.5 8.8z"/></svg>`
+      };
+
       const slides = [
-        "أول رسالة ليكي: وجودك في حياتي دايمًا بيخلّي الأيام أهدى وأجمل.",
-        "تاني رسالة: مهما عدّى الوقت، تقديرك ومكانتك ثابتين زي ما هم.",
-        "وآخر كلمة: أتمنالك دايمًا راحة بال، وضحكة ما تفارقكيش أبدًا."
+        { title: "البداية", icon: "spark", text: "أول رسالة ليكي: وجودك في حياتي دايمًا بيخلّي الأيام أهدى وأجمل." },
+        { title: "تقدير", icon: "heart", text: "تاني رسالة: مهما عدّى الوقت، تقديرك ومكانتك ثابتين زي ما هم." },
+        { title: "حضور", icon: "star", text: "تالت رسالة: في ناس حضورها لوحده كفاية يغيّر مود اليوم كله." },
+        { title: "دعوة", icon: "moon", text: "رابع رسالة: ربنا يكتبلك أيام حلوة تشبه قلبك وتفرحك من غير سبب." },
+        { title: "قيمة", icon: "crown", text: "خامس رسالة: دايمًا خليكِ فاكرة إنك تستاهلي كل حاجة كويسة بتحصلك." },
+        { title: "طمأنينة", icon: "spark", text: "سادس رسالة: لو الدنيا ضغطت عليكي شوية، خدي نفس وافتكري إنك قدها." },
+        { title: "أمنية", icon: "heart", text: "سابع رسالة: كل خطوة جاية تكون أخف، وكل حلم يقرب خطوة أكتر." },
+        { title: "الختام", icon: "star", text: "وآخر كلمة: أتمنالك دايمًا راحة بال، ونجاح، وضحكة ما تفارقكيش أبدًا." }
       ];
 
       const lockScreen = document.getElementById("lock-screen");
@@ -277,19 +400,140 @@
       const form = document.getElementById("unlock-form");
       const input = document.getElementById("password-input");
       const errorMsg = document.getElementById("error-msg");
+
+      const artWrap = document.getElementById("art-wrap");
+      const slideTitle = document.getElementById("slide-title");
       const slideText = document.getElementById("slide-text");
       const slideCounter = document.getElementById("slide-counter");
+      const progressFill = document.getElementById("progress-fill");
+
       const prevBtn = document.getElementById("prev-btn");
       const nextBtn = document.getElementById("next-btn");
+      const autoBtn = document.getElementById("auto-btn");
+      const burstBtn = document.getElementById("burst-btn");
+      const secretBtn = document.getElementById("secret-btn");
+      const copyBtn = document.getElementById("copy-btn");
+      const secretBox = document.getElementById("secret-box");
+      const audioBtn = document.getElementById("audio-btn");
 
       let currentSlide = 0;
+      let autoTimer = null;
+      let musicEnabled = false;
+      let audioCtx = null;
+      let musicTimer = null;
 
-      function normalize(value) {
-        return (value || "").trim().toLowerCase();
+      // موسيقى هادية بسيطة بـ Web Audio API
+      function playSoftNote(freq) {
+        if (!musicEnabled) return;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+
+        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.85);
+      }
+
+      function startMusicLoop() {
+        const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63];
+        let idx = 0;
+        clearInterval(musicTimer);
+        musicTimer = setInterval(() => {
+          if (!musicEnabled) return;
+          playSoftNote(notes[idx % notes.length]);
+          idx++;
+        }, 1250);
+      }
+
+      // رسومات الكانفاس (نجوم + كونفيتي)
+      const canvas = document.getElementById("fx-canvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      function seedStars() {
+        particles = Array.from({ length: 42 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: (Math.random() - 0.5) * 0.25,
+          alpha: Math.random() * 0.7 + 0.2,
+          color: "#fde68a",
+          life: 999999
+        }));
+      }
+      seedStars();
+
+      function spawnBurst(count = 55) {
+        const palette = ["#fde68a", "#f3d88b", "#ff9ebb", "#fff6dc", "#ffd166"];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 5 + 1.8;
+          particles.push({
+            x: canvas.width / 2,
+            y: canvas.height / 2.4,
+            r: Math.random() * 4 + 2,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.2,
+            alpha: 1,
+            color: palette[i % palette.length],
+            life: 95 + Math.random() * 40,
+            gravity: 0.11
+          });
+        }
+      }
+
+      function drawFx() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.gravity) p.vy += p.gravity;
+          p.life -= 1;
+          if (p.life < 120) p.alpha = Math.max(0, p.life / 120);
+
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+          if (p.y < 0) p.y = canvas.height;
+          if (p.y > canvas.height) p.y = 0;
+
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(drawFx);
+      }
+      drawFx();
+
+      function normalize(v) {
+        return (v || "").trim().toLowerCase();
       }
 
       function shakeCard() {
-        if (!lockCard) return;
         lockCard.classList.remove("shake");
         void lockCard.offsetWidth;
         lockCard.classList.add("shake");
@@ -297,20 +541,29 @@
 
       function renderSlide(index) {
         currentSlide = (index + slides.length) % slides.length;
-        slideText.classList.add("caption-hidden");
+        const item = slides[currentSlide];
 
+        slideText.classList.add("caption-hidden");
         window.setTimeout(() => {
-          slideText.textContent = slides[currentSlide];
+          artWrap.innerHTML = artIcons[item.icon] || artIcons.spark;
+          slideTitle.textContent = item.title;
+          slideText.textContent = item.text;
           slideCounter.textContent = `رسالة ${currentSlide + 1} من ${slides.length}`;
+          progressFill.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
           slideText.classList.remove("caption-hidden");
-        }, 160);
+        }, 140);
       }
 
-      function openGiftScreen() {
+      function openGift() {
         errorMsg.textContent = "";
         lockScreen.classList.remove("active");
         giftScreen.classList.add("active");
         renderSlide(0);
+        spawnBurst(70);
+        musicEnabled = true;
+        audioBtn.textContent = "🔊 موسيقى: شغالة";
+        startMusicLoop();
+        playSoftNote(523.25);
       }
 
       function handleSubmit(event) {
@@ -325,12 +578,12 @@
         if (!entered) {
           errorMsg.textContent = "اكتبي كلمة السر الأول.";
           shakeCard();
-          if (input) input.focus();
+          input?.focus();
           return false;
         }
 
         if (entered === expected) {
-          openGiftScreen();
+          openGift();
           return false;
         }
 
@@ -343,18 +596,46 @@
         return false;
       }
 
-      if (form) {
-        form.addEventListener("submit", handleSubmit, true);
-        form.onsubmit = handleSubmit;
-      }
+      form.addEventListener("submit", handleSubmit, true);
+      form.onsubmit = handleSubmit;
 
-      if (prevBtn) {
-        prevBtn.addEventListener("click", () => renderSlide(currentSlide - 1));
-      }
+      prevBtn.addEventListener("click", () => renderSlide(currentSlide - 1));
+      nextBtn.addEventListener("click", () => renderSlide(currentSlide + 1));
 
-      if (nextBtn) {
-        nextBtn.addEventListener("click", () => renderSlide(currentSlide + 1));
-      }
+      autoBtn.addEventListener("click", () => {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+          autoBtn.textContent = "تلقائي";
+        } else {
+          autoBtn.textContent = "إيقاف";
+          autoTimer = setInterval(() => renderSlide(currentSlide + 1), 3400);
+        }
+      });
+
+      burstBtn.addEventListener("click", () => spawnBurst(55));
+      secretBtn.addEventListener("click", () => secretBox.classList.toggle("open"));
+
+      copyBtn.addEventListener("click", async () => {
+        const currentText = slides[currentSlide]?.text || "";
+        try {
+          await navigator.clipboard.writeText(currentText);
+          copyBtn.textContent = "✅ اتنسخ";
+          setTimeout(() => (copyBtn.textContent = "📋 نسخ"), 1400);
+        } catch {
+          copyBtn.textContent = "تعذر";
+          setTimeout(() => (copyBtn.textContent = "📋 نسخ"), 1400);
+        }
+      });
+
+      audioBtn.addEventListener("click", () => {
+        musicEnabled = !musicEnabled;
+        audioBtn.textContent = musicEnabled ? "🔊 موسيقى: شغالة" : "🔇 موسيقى: صامت";
+        if (musicEnabled) {
+          startMusicLoop();
+          playSoftNote(392.0);
+        }
+      });
     })();
   </script>
 </body>
